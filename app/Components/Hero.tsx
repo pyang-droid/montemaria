@@ -37,12 +37,12 @@ export default function Hero() {
         {/* ================= MONTEMARIA TITLE ================= */}
         <div className="absolute left-1/2 top-[31%] z-10 w-full -translate-x-1/2 text-center">
           <h1
-            className="px-6 text-[clamp(5rem,11vw,10rem)] font-semibold leading-[0.86] tracking-[-0.045em] text-white drop-shadow-sm"
+            className="text-balance px-4 text-[clamp(2rem,10vw,4rem)] font-semibold leading-[0.95] tracking-[-0.045em] text-white drop-shadow-sm sm:px-6 sm:text-[clamp(3rem,8vw,8rem)]"
             style={{
               fontFamily: "var(--font-montemaria-sans)",
             }}
           >
-            Montemaria
+            Montemaria Express
           </h1>
         </div>
 
