@@ -3,6 +3,7 @@
 
 import { useCallback, useRef, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   collection,
   doc,
@@ -43,6 +44,7 @@ type AttractionFilter = "all" | "paid" | "free";
 // ============================================
 
 export default function DashboardPage() {
+  const router = useRouter();
   const {
     records: attractionRecords,
     loading: attractionsLoading,
@@ -255,6 +257,8 @@ export default function DashboardPage() {
       console.error("Unable to submit payment reference:", error);
       throw new Error("Unable to submit your reference. Check your connection and retry using the same reference.");
     });
+
+    router.push("/dashboard/bookings");
   };
 
   const handleCreateFreeBooking = async (booking: BookingDetails) => {
