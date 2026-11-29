@@ -23,11 +23,8 @@ export default function PaymentModal({
 
   const [reference, setReference] = useState("");
   const [submitted, setSubmitted] = useState(false);
-  const paymentQr = getPaymentQrCodes(booking.attractionName);
-  const qrCodes = booking.numberOfVisitors === 1 && paymentQr?.amount === booking.totalAmount
-    ? paymentQr
-    : undefined;
-  const qrImage = selectedPaymentMethod ? qrCodes?.[selectedPaymentMethod] : undefined;
+  const qrCodes = getPaymentQrCodes();
+  const qrImage = selectedPaymentMethod ? qrCodes[selectedPaymentMethod] : undefined;
   const wallet = selectedPaymentMethod === "gcash" ? "GCash" : "Maya";
 
   const [processing, setProcessing] = useState(false);
@@ -165,7 +162,7 @@ export default function PaymentModal({
               {/* GCASH */}
               <button
                 type="button"
-                disabled={processing || submitted || !qrCodes}
+                disabled={processing || submitted}
                 onClick={() => {
                   setSelectedPaymentMethod("gcash");
                   setReference("");
@@ -193,7 +190,7 @@ export default function PaymentModal({
               {/* MAYA */}
               <button
                 type="button"
-                disabled={processing || submitted || !qrCodes}
+                disabled={processing || submitted}
                 onClick={() => {
                   setSelectedPaymentMethod("maya");
                   setReference("");
@@ -304,12 +301,6 @@ export default function PaymentModal({
                 {processing ? "Submitting..." : "Submit for verification"}
               </button>
             </form>
-          ) : !qrCodes ? (
-            <p role="status" className="text-sm text-gray-700">
-              {paymentQr && booking.numberOfVisitors > 1
-                ? "This QR charges for one visitor. Please make a separate booking for each visitor."
-                : "QR payment is unavailable for this booking."}
-            </p>
           ) : null}
         </div>
       </div>

@@ -221,9 +221,14 @@ export default function DashboardPage() {
     if (!user || !bookingId) throw new Error("Sign in to submit your payment reference.");
 
     const attraction = attractions.find(({ id }) => id === booking.attractionId);
-    const qr = attraction && getPaymentQrCodes(attraction.name);
-    if (attraction?.status !== "Open" || !qr?.[method] || booking.numberOfVisitors !== 1 ||
-        qr.amount !== booking.totalAmount || qr.amount !== attraction?.price) {
+    const qr = getPaymentQrCodes();
+    const expectedAmount = attraction && attraction.price !== null
+      ? attraction.price * booking.numberOfVisitors
+      : null;
+    if (!attraction || attraction.status !== "Open" || attraction.type !== "paid" ||
+        !qr[method] || !Number.isInteger(booking.numberOfVisitors) || booking.numberOfVisitors < 1 ||
+        !Number.isFinite(booking.pricePerPerson) || booking.pricePerPerson !== attraction.price ||
+        expectedAmount === null || booking.totalAmount !== expectedAmount) {
       throw new Error("QR payment is unavailable for this booking.");
     }
 
