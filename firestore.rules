@@ -440,8 +440,7 @@ service cloud.firestore {
             && request.resource.data.status == 'pending'
             && request.resource.data.paymentStatus == 'pending'
             && (!request.resource.data.keys().hasAny(['paymentMethod', 'transactionReference'])
-              || (request.resource.data.numberOfVisitors == 1
-                && validQrReference(request.resource.data)))
+              || validQrReference(request.resource.data))
             && !request.resource.data.keys().hasAny(['ticketCode', 'ticketStatus'])
             && request.resource.data.numberOfVisitors is int
             && request.resource.data.numberOfVisitors > 0
